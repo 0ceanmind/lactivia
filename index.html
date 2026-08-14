@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAACTIVA — From Waste to the Worth</title>
+<meta name="description" content="LAACTIVA — إنتاج حمض اللاكتيك المستدام في سلطنة عُمان من مخلفات الطعام. Sustainable L(+)-Lactic Acid produced in Oman from food waste.">
+<meta property="og:title" content="LAACTIVA — From Waste to the Worth">
+<meta property="og:description" content="Sustainable L(+)-Lactic Acid produced in the Sultanate of Oman from food waste.">
+<meta property="og:image" content="assets/img/product.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%2303361A' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M18 44 L36 55 L57 43'/%3E%3Cpath d='M53 40 V22'/%3E%3Cpath d='M61 40 V22'/%3E%3Cpath d='M36 55 V72'/%3E%3Cpath d='M57 43 L74 52'/%3E%3C/g%3E%3Ccircle cx='57' cy='16' r='7' fill='none' stroke='%2303361A' stroke-width='8'/%3E%3Ccircle cx='36' cy='79' r='7' fill='none' stroke='%234E9207' stroke-width='8'/%3E%3Ccircle cx='81' cy='56' r='7' fill='none' stroke='%234E9207' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <svg class="mark mark--loader" viewBox="330 250 540 560" aria-label="LAACTIVA">
+      <g class="mark__bonds" fill="none" stroke="#03361A" stroke-width="14" stroke-linecap="round">
+        <path class="bond" d="M398 527 L512 597"/>
+        <path class="bond" d="M512 597 L645 520"/>
+        <path class="bond" d="M633 512 L633 368"/>
+        <path class="bond" d="M657 512 L657 368"/>
+        <path class="bond" d="M512 605 L512 707"/>
+        <path class="bond" d="M645 520 L761 580"/>
+      </g>
+      <circle class="atom atom--dark" cx="645" cy="330" r="34" fill="none" stroke="#03361A" stroke-width="14"/>
+      <circle class="atom atom--leaf" cx="512" cy="745" r="34" fill="none" stroke="#4E9207" stroke-width="14"/>
+      <circle class="atom atom--leaf" cx="795" cy="597" r="34" fill="none" stroke="#4E9207" stroke-width="14"/>
+    </svg>
+    <div class="preloader__bar"><span id="loadBar"></span></div>
+    <div class="preloader__pct"><span id="loadPct">0</span>%</div>
+  </div>
+</div>
+
+<!-- ============ CHROME ============ -->
+<div class="scroll-progress"><span id="scrollBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+<header class="nav" id="nav">
+  <a href="#hero" class="nav__brand" data-magnetic>
+    <svg class="mark mark--nav" viewBox="360 280 480 500" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round">
+        <path d="M398 527 L512 597 L645 520"/>
+        <path d="M633 512 L633 368"/><path d="M657 512 L657 368"/>
+        <path d="M512 605 L512 707"/><path d="M645 520 L761 580"/>
+      </g>
+      <circle cx="645" cy="330" r="34" fill="none" stroke="currentColor" stroke-width="16"/>
+      <circle cx="512" cy="745" r="34" fill="none" stroke="var(--leaf)" stroke-width="16"/>
+      <circle cx="795" cy="597" r="34" fill="none" stroke="var(--leaf)" stroke-width="16"/>
+    </svg>
+    <span class="nav__name">LAACTIVA</span>
+  </a>
+
+  <nav class="nav__links" id="navLinks">
+    <a href="#problem"    data-ar="المشكلة"   data-en="Problem"></a>
+    <a href="#solution"   data-ar="الحل"      data-en="Solution"></a>
+    <a href="#product"    data-ar="المنتج"    data-en="Product"></a>
+    <a href="#process"    data-ar="العملية"   data-en="Process"></a>
+    <a href="#market"     data-ar="السوق"     data-en="Market"></a>
+    <a href="#model"      data-ar="النموذج"   data-en="Model"></a>
+    <a href="#invest"     data-ar="الاستثمار" data-en="Investment"></a>
+  </nav>
+
+  <div class="nav__side">
+    <button class="lang" id="langBtn" aria-label="Switch language">
+      <span class="lang__opt is-on" data-lang="ar">ع</span>
+      <span class="lang__sep"></span>
+      <span class="lang__opt" data-lang="en">EN</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas class="hero__particles" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__logo" id="heroLogo">
+      <svg class="mark mark--hero" viewBox="60 250 1140 720" aria-label="LAACTIVA logo">
+        <g class="mol" id="heroMol">
+          <g class="mark__bonds" fill="none" stroke="var(--deep)" stroke-width="14" stroke-linecap="round">
+            <path class="bond" d="M398 527 L512 597"/>
+            <path class="bond" d="M512 597 L645 520"/>
+            <path class="bond" d="M633 512 L633 368"/>
+            <path class="bond" d="M657 512 L657 368"/>
+            <path class="bond" d="M512 605 L512 707"/>
+            <path class="bond" d="M645 520 L761 580"/>
+          </g>
+          <g class="atoms">
+            <circle class="atom" cx="645" cy="330" r="34" fill="none" stroke="var(--deep)" stroke-width="14"/>
+            <circle class="atom" cx="512" cy="745" r="34" fill="none" stroke="var(--leaf)" stroke-width="14"/>
+            <circle class="atom" cx="795" cy="597" r="34" fill="none" stroke="var(--leaf)" stroke-width="14"/>
+          </g>
+          <g class="halo" fill="none" stroke="var(--leaf)" stroke-width="2" opacity="0">
+            <circle cx="645" cy="330" r="34"/><circle cx="512" cy="745" r="34"/><circle cx="795" cy="597" r="34"/>
+          </g>
+        </g>
+        <g class="word" id="heroWord" fill="none" stroke="var(--deep)" stroke-width="11"
+           stroke-linecap="round" stroke-linejoin="round" transform="translate(105 830)">
+          <path class="ltr" d="M20 6 V96 H72"/>
+          <path class="ltr" d="M145 96 L180 6 L215 96"/>
+          <path class="ltr" d="M270 96 L305 6 L340 96"/>
+          <path class="ltr" d="M459 24 A38 45 0 1 0 459 80"/>
+          <path class="ltr" d="M520 10 H590 M555 10 V96"/>
+          <path class="ltr" d="M680 6 V96"/>
+          <path class="ltr" d="M770 6 L805 96 L840 6"/>
+          <path class="ltr" d="M895 96 L930 6 L965 96"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="sr-only">LAACTIVA — From Waste to the Worth</h1>
+    <p class="hero__eyebrow reveal" data-ar="سلطنة عُمان · اقتصاد دائري" data-en="Sultanate of Oman · Circular Economy"></p>
+    <p class="hero__tag" dir="ltr"><span class="split">From Waste to the Worth</span></p>
+    <p class="hero__sub reveal" style="--d:.25s"
+       data-ar="إنتاج حمض اللاكتيك المستدام في سلطنة عُمان — من مخلفات الطعام إلى مادة خام صناعية عالية القيمة."
+       data-en="Sustainable lactic acid production in the Sultanate of Oman — turning food waste into a high-value industrial raw material."></p>
+
+    <div class="hero__cta reveal" style="--d:.35s">
+      <a href="#problem" class="btn btn--solid" data-magnetic><span data-ar="اكتشف المشروع" data-en="Explore the project"></span></a>
+      <a href="#invest" class="btn btn--ghost" data-magnetic><span data-ar="فرصة الاستثمار" data-en="Investment opportunity"></span></a>
+    </div>
+  </div>
+
+  <div class="hero__strip reveal" style="--d:.5s">
+    <div class="strip__item"><b class="num" data-count="99.7" data-dec="1">0</b><span>% L(+)</span><em data-ar="النقاوة الضوئية" data-en="optical purity"></em></div>
+    <div class="strip__item"><b>0.720</b><span>OMR/kg</span><em data-ar="سعر البيع" data-en="selling price"></em></div>
+    <div class="strip__item"><b class="num" data-count="25">0</b><span>kg</span><em data-ar="حجم العبوة" data-en="pack size"></em></div>
+    <div class="strip__item"><b class="num" data-count="702">0</b><span>g/L</span><em data-ar="التركيز" data-en="concentration"></em></div>
+  </div>
+
+  <a href="#problem" class="scroll-cue" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="sec sec--problem" id="problem">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">01</span>
+      <h2 class="reveal" data-ar="المشكلة" data-en="The Problem"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="مشكلتان تسيران في خطين متوازيين داخل الاقتصاد العُماني — ولم يربط بينهما أحد بعد."
+         data-en="Two problems running on parallel tracks inside Oman's economy — and nobody has connected them yet."></p>
+    </div>
+
+    <div class="probs">
+      <article class="prob reveal" data-tilt>
+        <div class="prob__icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 14h32M18 14V9h12v5M12 14l2.4 26a3 3 0 0 0 3 2.8h13.2a3 3 0 0 0 3-2.8L36 14"/>
+            <path d="M20 22v14M28 22v14"/>
+          </svg>
+        </div>
+        <h3 data-ar="أزمة النفايات" data-en="A waste crisis"></h3>
+        <div class="prob__stat"><b class="num" data-count="3">0</b><span data-ar="مليون طن+" data-en="million tons+"></span></div>
+        <p data-ar="تستقبل سلطنة عُمان أكثر من 3 ملايين طن من النفايات سنوياً، وتمثل مخلفات الطعام جزءاً كبيراً من هذه النفايات — تُدفن اليوم في المكبات بلا قيمة."
+           data-en="Oman receives more than 3 million tons of waste every year. Food waste is a large share of it — buried in landfill today with zero value recovered."></p>
+      </article>
+
+      <article class="prob reveal" style="--d:.12s" data-tilt>
+        <div class="prob__icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 6 42 15v18L24 42 6 33V15z"/><path d="M6 15l18 9 18-9M24 24v18"/>
+          </svg>
+        </div>
+        <h3 data-ar="الاعتماد على الاستيراد" data-en="Import dependence"></h3>
+        <div class="prob__stat"><b class="num" data-count="16">0</b><span data-ar="ألف طن" data-en="thousand tons"></span></div>
+        <p data-ar="تستورد الشركات في عُمان أكثر من 16 ألف طن من المواد الصناعية والبلاستيكية بقيمة تقارب 15 مليون ريال عُماني، تخرج من الاقتصاد المحلي كل عام."
+           data-en="Companies in Oman import over 16,000 tons of industrial and plastic materials worth nearly 15 million OMR — money leaving the local economy every year."></p>
+      </article>
+
+      <article class="prob reveal" style="--d:.24s" data-tilt>
+        <div class="prob__icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 8 4 42h40L24 8z"/><path d="M24 20v10M24 35v.5"/>
+          </svg>
+        </div>
+        <h3 data-ar="القيمة المهدورة" data-en="The value lost"></h3>
+        <div class="prob__stat"><b class="num" data-count="15">0</b><span data-ar="مليون ر.ع" data-en="million OMR"></span></div>
+        <p data-ar="نُنفق ملايين الريالات على استيراد مواد يمكن إنتاجها محلياً من نفايات ندفع أصلاً تكلفة التخلص منها — خسارة مزدوجة."
+           data-en="Millions of rials are spent importing materials that could be made locally from waste we already pay to dispose of — a double loss."></p>
+      </article>
+    </div>
+
+    <div class="banner reveal">
+      <span class="banner__mark">⚠</span>
+      <p data-ar="نفايات غير مستغلة  +  اعتماد على الاستيراد  =  فرصة استراتيجية لم تُستغل بعد"
+         data-en="Unused waste  +  import dependence  =  a strategic opportunity nobody has captured yet"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section class="sec sec--dark" id="solution">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">02</span>
+      <h2 class="reveal" data-ar="الحل" data-en="The Solution"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="تحويل النفايات إلى قيمة صناعية — حلقة مغلقة تبدأ من مطبخ وتنتهي في مصنع."
+         data-en="Turning waste into industrial value — a closed loop that starts in a kitchen and ends in a factory."></p>
+    </div>
+
+    <div class="sol">
+      <div class="sol__loop reveal">
+        <svg viewBox="0 0 420 420" class="loop" aria-hidden="true">
+          <circle class="loop__track" cx="210" cy="210" r="150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+          <circle class="loop__run" cx="210" cy="210" r="150" fill="none" stroke="var(--leaf)" stroke-width="2.5"
+                  stroke-linecap="round" stroke-dasharray="180 762" transform="rotate(-90 210 210)"/>
+          <g class="loop__nodes">
+            <g class="loop__node" transform="translate(210 60)"><circle r="34"/><text y="6">01</text></g>
+            <g class="loop__node" transform="translate(340 285)"><circle r="34"/><text y="6">02</text></g>
+            <g class="loop__node" transform="translate(80 285)"><circle r="34"/><text y="6">03</text></g>
+          </g>
+          <text class="loop__center" x="210" y="200" text-anchor="middle">CIRCULAR</text>
+          <text class="loop__center loop__center--2" x="210" y="232" text-anchor="middle">ECONOMY</text>
+        </svg>
+      </div>
+
+      <div class="sol__list">
+        <article class="sol__item reveal">
+          <span class="sol__n">01</span>
+          <div>
+            <h3 data-ar="تحويل المخلفات" data-en="Convert the waste"></h3>
+            <p data-ar="تحويل مخلفات الطعام إلى L(+)-Lactic Acid عالي القيمة، بدل التخلص منها في المكبات."
+               data-en="Food waste is converted into high-value L(+)-Lactic Acid instead of being dumped in landfill."></p>
+          </div>
+        </article>
+        <article class="sol__item reveal" style="--d:.12s">
+          <span class="sol__n">02</span>
+          <div>
+            <h3 data-ar="خدمة قطاعات B2B" data-en="Serve B2B sectors"></h3>
+            <p data-ar="إنتاج مادة خام حيوية محلياً تخدم: المنظفات، التجميل، الكيماويات، والتغليف الحيوي."
+               data-en="A bio-based raw material produced locally for detergents, cosmetics, chemicals and bio-packaging."></p>
+          </div>
+        </article>
+        <article class="sol__item reveal" style="--d:.24s">
+          <span class="sol__n">03</span>
+          <div>
+            <h3 data-ar="اقتصاد دائري" data-en="Circular economy"></h3>
+            <p class="chain"><b data-ar="نفايات" data-en="Waste"></b><i>→</i><b data-ar="مادة كيميائية ثمينة" data-en="Valuable chemical"></b><i>→</i><b data-ar="صناعة مستدامة" data-en="Sustainable industry"></b></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT (3D) ============ -->
+<section class="sec sec--product" id="product">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">03</span>
+      <h2 class="reveal" data-ar="المنتج" data-en="The Product"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="عبوة صناعية 25 كجم من حمض اللاكتيك L(+) — اسحب لتدوير المنتج."
+         data-en="A 25 kg industrial pack of L(+)-Lactic Acid — drag to rotate the product."></p>
+    </div>
+
+    <div class="prod">
+      <div class="prod__stage reveal">
+        <div class="stage" id="productStage">
+          <div class="stage__hint"><span data-ar="اسحب للتدوير" data-en="Drag to rotate"></span></div>
+          <div class="stage__fallback"><img src="assets/img/product.jpg" alt="LACTIVA 25 kg pack"></div>
+        </div>
+        <div class="prod__hotspots">
+          <button class="hot" data-view="front"  data-ar="أمامي"  data-en="Front"></button>
+          <button class="hot" data-view="label"  data-ar="الملصق" data-en="Label"></button>
+          <button class="hot" data-view="side"   data-ar="جانبي"  data-en="Side"></button>
+          <button class="hot" data-view="spin"   data-ar="دوران"  data-en="Spin"></button>
+        </div>
+      </div>
+
+      <div class="prod__specs">
+        <h3 class="reveal">LAACTIVA <em>L(+)-Lactic Acid</em></h3>
+        <dl class="specs">
+          <div class="spec reveal"><dt data-ar="الدرجة" data-en="Grade"></dt><dd dir="ltr">Technical Grade</dd></div>
+          <div class="spec reveal" style="--d:.06s"><dt data-ar="النقاوة الضوئية" data-en="Optical purity"></dt><dd dir="ltr">99.7% L(+)</dd></div>
+          <div class="spec reveal" style="--d:.12s"><dt data-ar="التركيز" data-en="Concentration"></dt><dd dir="ltr">702 g/L</dd></div>
+          <div class="spec reveal" style="--d:.18s"><dt data-ar="سعر البيع" data-en="Selling price"></dt><dd dir="ltr">0.720 OMR / kg</dd></div>
+          <div class="spec reveal" style="--d:.24s"><dt data-ar="سعر العبوة 25 كجم" data-en="Price per 25 kg pack"></dt><dd dir="ltr">18 OMR</dd></div>
+          <div class="spec reveal" style="--d:.3s"><dt data-ar="بلد الصنع" data-en="Made in"></dt><dd data-ar="سلطنة عُمان" data-en="Sultanate of Oman"></dd></div>
+        </dl>
+        <div class="badges reveal" style="--d:.36s">
+          <span class="badge" data-ar="حيوي المصدر" data-en="Bio-based"></span>
+          <span class="badge" data-ar="اقتصاد دائري" data-en="Circular economy"></span>
+          <span class="badge" data-ar="مفحوص الجودة" data-en="Quality checked"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOLECULE (3D) ============ -->
+<section class="sec sec--dark sec--mol" id="science">
+  <div class="wrap">
+    <div class="sec__head sec__head--center">
+      <span class="kicker">04</span>
+      <h2 class="reveal" data-ar="الجزيء" data-en="The Molecule"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="حمض اللاكتيك C₃H₆O₃ — المتصاور L(+) هو الشكل النشط بيولوجياً، وهو ما ننتجه بنقاوة 99.7%."
+         data-en="Lactic acid, C₃H₆O₃ — the L(+) enantiomer is the biologically active form, and it is what we produce at 99.7% purity."></p>
+    </div>
+
+    <div class="mol3d">
+      <div class="mol3d__stage" id="moleculeStage">
+        <div class="stage__hint stage__hint--light"><span data-ar="اسحب للاستكشاف" data-en="Drag to explore"></span></div>
+      </div>
+      <div class="mol3d__legend">
+        <span class="lg"><i style="background:#3E6B4F"></i>C — <b data-ar="كربون" data-en="Carbon"></b></span>
+        <span class="lg"><i style="background:#4E9207"></i>O — <b data-ar="أكسجين" data-en="Oxygen"></b></span>
+        <span class="lg"><i style="background:#E8E2D4"></i>H — <b data-ar="هيدروجين" data-en="Hydrogen"></b></span>
+      </div>
+      <div class="mol3d__facts">
+        <div class="fact reveal"><b dir="ltr">C₃H₆O₃</b><em data-ar="الصيغة الجزيئية" data-en="Molecular formula"></em></div>
+        <div class="fact reveal" style="--d:.1s"><b dir="ltr">90.08</b><em data-ar="الكتلة المولية (g/mol)" data-en="Molar mass (g/mol)"></em></div>
+        <div class="fact reveal" style="--d:.2s"><b dir="ltr">L(+)</b><em data-ar="المتصاور المنتَج" data-en="Enantiomer produced"></em></div>
+        <div class="fact reveal" style="--d:.3s"><b dir="ltr">99.7%</b><em data-ar="النقاوة الضوئية" data-en="Optical purity"></em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="sec sec--process" id="process">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">05</span>
+      <h2 class="reveal" data-ar="عملية الإنتاج" data-en="The Process"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="من مخلفات الطعام إلى حمض اللاكتيك L(+) — ست مراحل متصلة."
+         data-en="From food waste to L(+)-Lactic Acid — six connected stages."></p>
+    </div>
+
+    <div class="proc">
+      <div class="proc__rail"><span class="proc__fill" id="procFill"></span></div>
+      <div class="proc__steps" id="procSteps">
+        <article class="step reveal" data-step="1">
+          <span class="step__n">01</span>
+          <div class="step__ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 20h20v18H6zM26 26h9l7 6v6H26z"/><circle cx="12" cy="42" r="3"/><circle cx="34" cy="42" r="3"/><path d="M10 20V12h12v8"/>
+            </svg>
+          </div>
+          <h3 data-ar="جمع مخلفات الطعام" data-en="Food waste collection"></h3>
+          <p data-ar="يتم جمع مخلفات الطعام من المطاعم والفنادق والكافيتيريات."
+             data-en="Food waste is collected from restaurants, hotels and cafeterias."></p>
+        </article>
+
+        <article class="step reveal" data-step="2" style="--d:.08s">
+          <span class="step__n">02</span>
+          <div class="step__ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 12h32M14 12v26a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V12"/><path d="M20 20l8 12M28 20l-8 12"/>
+            </svg>
+          </div>
+          <h3 data-ar="الفرز والتحضير" data-en="Sorting & preparation"></h3>
+          <p data-ar="تُزال المواد غير المناسبة مثل البلاستيك والمعادن، ثم تُوزن المخلفات."
+             data-en="Unsuitable materials such as plastics and metals are removed, then the waste is weighed."></p>
+        </article>
+
+        <article class="step reveal" data-step="3" style="--d:.16s">
+          <span class="step__n">03</span>
+          <div class="step__ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="24" r="14"/><path d="M24 10v28M10 24h28" opacity=".5"/><circle cx="24" cy="24" r="5"/>
+            </svg>
+          </div>
+          <h3 data-ar="الطحن والخلط" data-en="Grinding & mixing"></h3>
+          <p data-ar="تُطحن مخلفات الطعام وتُخلط بالماء لتكوين خليط قابل للتخمير."
+             data-en="The waste is ground and mixed with water to form a fermentable slurry."></p>
+        </article>
+
+        <article class="step reveal" data-step="4" style="--d:.24s">
+          <span class="step__n">04</span>
+          <div class="step__ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 6h16v10l8 18a6 6 0 0 1-5.4 8H21.4A6 6 0 0 1 16 34l8-18V6"/><circle cx="22" cy="32" r="2"/><circle cx="29" cy="37" r="1.6"/>
+            </svg>
+          </div>
+          <h3 data-ar="التخمير" data-en="Fermentation"></h3>
+          <p data-ar="تحوّل البكتيريا السكريات والنشا إلى حمض اللاكتيك داخل المفاعل الحيوي."
+             data-en="Bacteria convert sugars and starch into lactic acid inside the bioreactor."></p>
+        </article>
+
+        <article class="step reveal" data-step="5" style="--d:.32s">
+          <span class="step__n">05</span>
+          <div class="step__ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 8h32L28 26v14l-8-5V26z"/>
+            </svg>
+          </div>
+          <h3 data-ar="الترشيح والتنقية" data-en="Filtration & purification"></h3>
+          <p data-ar="لفصل المواد الصلبة والأملاح والشوائب وتركيز حمض اللاكتيك."
+             data-en="Solids, salts and impurities are separated and the lactic acid is concentrated."></p>
+        </article>
+
+        <article class="step reveal" data-step="6" style="--d:.4s">
+          <span class="step__n">06</span>
+          <div class="step__ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 6h20v8H14zM12 14h24v28H12z"/><path d="M18 24h12M18 32h8"/>
+            </svg>
+          </div>
+          <h3 data-ar="الفحص والتعبئة" data-en="Testing & packing"></h3>
+          <p data-ar="يُفحص المنتج النهائي للتأكد من التركيز والنقاوة، ثم يُعبأ في عبوات 25 كجم."
+             data-en="The final product is tested for concentration and purity, then packed into 25 kg containers."></p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARKET ============ -->
+<section class="sec sec--market" id="market">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">06</span>
+      <h2 class="reveal" data-ar="حجم السوق" data-en="Market Size"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="سوق عالمي ينمو باطّراد، وفجوة محلية مفتوحة على مصراعيها."
+         data-en="A steadily growing global market, and a wide-open local gap."></p>
+    </div>
+
+    <div class="mkt">
+      <div class="mkt__chart reveal">
+        <div class="chart" id="marketChart">
+          <div class="chart__head">
+            <span data-ar="السوق العالمي لحمض اللاكتيك" data-en="Global lactic acid market"></span>
+            <b data-ar="مليار دولار" data-en="USD billion"></b>
+          </div>
+          <svg viewBox="0 0 720 340" class="chart__svg" id="mktSvg" role="img"
+               aria-label="Global lactic acid market growing from 2.8 billion USD in 2025 to 5.0 billion USD in 2033">
+            <defs>
+              <linearGradient id="mktFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4E9207" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#4E9207" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="grid" id="mktGrid"></g>
+            <path class="mkt__area" id="mktArea" fill="url(#mktFill)" d=""/>
+            <path class="mkt__line" id="mktLine" fill="none" stroke="#03361A" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" d=""/>
+            <g id="mktDots"></g>
+            <g id="mktXAxis" class="axis"></g>
+            <g id="mktYAxis" class="axis"></g>
+          </svg>
+          <div class="chart__foot">
+            <span><b>$2.8B</b> — 2025</span>
+            <span class="cagr" data-ar="نمو متواصل حتى 2033" data-en="Sustained growth through 2033"></span>
+            <span><b>$5.0B</b> — 2033</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="mkt__points">
+        <li class="reveal"><b dir="ltr">$2.8B → $5.0B</b>
+          <span data-ar="حجم السوق العالمي لحمض اللاكتيك بين 2025 و2033." data-en="Global lactic acid market size between 2025 and 2033."></span></li>
+        <li class="reveal" style="--d:.1s"><b data-ar="عُمان مستورِدة صافية" data-en="Oman is a net importer"></b>
+          <span data-ar="تستورد السلطنة حمض اللاكتيك وأملاحه ومشتقاته بالكامل من الخارج." data-en="The Sultanate imports lactic acid, its salts and derivatives entirely from abroad."></span></li>
+        <li class="reveal" style="--d:.2s"><b data-ar="16 ألف طن قابلة للإحلال" data-en="16,000 tons replaceable"></b>
+          <span data-ar="الفرصة الأكبر: استبدال المنتجات البلاستيكية بمنتجات حيوية." data-en="The bigger prize: replacing plastic products with bio-based ones."></span></li>
+        <li class="reveal" style="--d:.3s"><b dir="ltr">3.7 – 9.4 OMR / kg</b>
+          <span data-ar="قيمة الكيلو في السوق — سوق محتمل عالي القيمة." data-en="Market value per kilogram — a high-value addressable market."></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B2B DEMAND ============ -->
+<section class="sec sec--dark sec--b2b" id="demand">
+  <div class="wrap">
+    <div class="sec__head sec__head--center">
+      <span class="kicker">07</span>
+      <h2 class="reveal" data-ar="الطلب الصناعي B2B" data-en="Industrial B2B Demand"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="الشركات العُمانية الكبرى تمثّل طلباً صناعياً ضخماً يمكن لـ LAACTIVA استهدافه تدريجياً."
+         data-en="Major Omani companies represent enormous industrial demand that LAACTIVA can target step by step."></p>
+    </div>
+
+    <div class="demand">
+      <article class="dem reveal" data-tilt><b dir="ltr"><span class="num" data-count="3000">0</span><i>+</i></b><h3>OQ</h3><em data-ar="طن سنوياً" data-en="tons / year"></em></article>
+      <article class="dem reveal" style="--d:.1s" data-tilt><b dir="ltr"><span class="num" data-count="2000">0</span></b><h3>Mazoon</h3><em data-ar="طن سنوياً" data-en="tons / year"></em></article>
+      <article class="dem reveal" style="--d:.2s" data-tilt><b dir="ltr"><span class="num" data-count="3000">0</span></b><h3>Areej</h3><em data-ar="طن سنوياً" data-en="tons / year"></em></article>
+      <article class="dem reveal" style="--d:.3s" data-tilt><b dir="ltr"><span class="num" data-count="2500">0</span></b><h3>API Oils</h3><em data-ar="طن سنوياً" data-en="tons / year"></em></article>
+    </div>
+
+    <div class="banner banner--light reveal">
+      <p data-ar="هدف LAACTIVA: أخذ حصة تدريجية من هذا السوق الصناعي الكبير — أكثر من 10,500 طن سنوياً من الطلب المحلي المعروف."
+         data-en="LAACTIVA's goal: capture a gradual share of this large industrial market — over 10,500 tons per year of identified local demand."></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPETITION ============ -->
+<section class="sec sec--comp" id="compare">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">08</span>
+      <h2 class="reveal" data-ar="المقارنة التنافسية" data-en="Competitive Comparison"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="تتميز LAACTIVA بالإنتاج المحلي المستدام وأعلى نقاوة ضوئية مقارنةً بالمنافسين العالميين."
+         data-en="LAACTIVA stands out with local sustainable production and the highest optical purity versus global competitors."></p>
+    </div>
+
+    <div class="cmp reveal">
+      <table class="cmp__table">
+        <thead>
+          <tr>
+            <th data-ar="المعيار" data-en="Criterion"></th>
+            <th class="is-us">LAACTIVA</th>
+            <th>Galactic</th>
+            <th>Corbion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-ar="الدولة" data-en="Country"></td>
+            <td class="is-us" data-ar="سلطنة عُمان" data-en="Sultanate of Oman"></td>
+            <td data-ar="بلجيكا / عالمي" data-en="Belgium / global"></td>
+            <td data-ar="هولندا / عالمي" data-en="Netherlands / global"></td>
+          </tr>
+          <tr>
+            <td data-ar="المصدر" data-en="Feedstock"></td>
+            <td class="is-us" data-ar="تخمير النفايات الغذائية" data-en="Food-waste fermentation"></td>
+            <td data-ar="تخمير النفايات الغذائية" data-en="Food-waste fermentation"></td>
+            <td data-ar="تخمير الكربوهيدرات" data-en="Carbohydrate fermentation"></td>
+          </tr>
+          <tr>
+            <td data-ar="النقاوة الضوئية" data-en="Optical purity"></td>
+            <td class="is-us" dir="ltr"><b>99.7% L(+)</b></td>
+            <td dir="ltr">≥ 97% L(+)</td>
+            <td dir="ltr">≥ 95%</td>
+          </tr>
+          <tr>
+            <td data-ar="السعر" data-en="Price"></td>
+            <td class="is-us" dir="ltr"><b>0.720 OMR/kg</b></td>
+            <td dir="ltr">0.920 OMR/kg</td>
+            <td data-ar="حسب الاستيراد" data-en="Import-dependent"></td>
+          </tr>
+          <tr>
+            <td data-ar="الميزة" data-en="Advantage"></td>
+            <td class="is-us" data-ar="محلي، مستدام، أقل اعتماد على الاستيراد" data-en="Local, sustainable, less import reliance"></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="edge">
+      <div class="edge__item reveal"><b dir="ltr">+2.7</b><em data-ar="نقطة نقاوة فوق أقرب منافس" data-en="purity points above nearest rival"></em></div>
+      <div class="edge__item reveal" style="--d:.1s"><b dir="ltr">−22%</b><em data-ar="أقل في السعر من Galactic" data-en="cheaper than Galactic"></em></div>
+      <div class="edge__item reveal" style="--d:.2s"><b dir="ltr">0 km</b><em data-ar="مسافة الاستيراد — إنتاج محلي" data-en="import distance — made locally"></em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUSINESS MODEL CANVAS ============ -->
+<section class="sec sec--bmc" id="model">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">09</span>
+      <h2 class="reveal" data-ar="نموذج العمل التجاري" data-en="Business Model Canvas"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="إطار LAACTIVA لتحويل النفايات إلى قيمة مستدامة — مرّر على أي بطاقة."
+         data-en="LAACTIVA's framework for turning waste into sustainable value — hover any card."></p>
+    </div>
+
+    <div class="bmc">
+      <article class="bmc__c bmc__c--partners reveal">
+        <h4 data-ar="الشركاء الرئيسيون" data-en="Key partners"></h4>
+        <ul>
+          <li data-ar="موردو مخلفات الطعام (المطاعم، الفنادق)" data-en="Food-waste suppliers (restaurants, hotels)"></li>
+          <li data-ar="مراكز الأبحاث والجامعات" data-en="Research centres & universities"></li>
+          <li data-ar="الجهات الحكومية والبيئية" data-en="Government & environmental bodies"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--activities reveal" style="--d:.05s">
+        <h4 data-ar="الأنشطة الرئيسية" data-en="Key activities"></h4>
+        <ul>
+          <li data-ar="جمع ومعالجة النفايات" data-en="Waste collection & processing"></li>
+          <li data-ar="إنتاج حمض اللاكتيك" data-en="Lactic acid production"></li>
+          <li data-ar="البحث والتطوير" data-en="Research & development"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--value reveal" style="--d:.1s">
+        <h4 data-ar="القيمة المقدَّمة" data-en="Value proposition"></h4>
+        <ul>
+          <li data-ar="منتج محلي مستدام" data-en="A local, sustainable product"></li>
+          <li data-ar="نقاوة ضوئية 99.7%" data-en="99.7% optical purity"></li>
+          <li data-ar="يقلل الاعتماد على الاستيراد" data-en="Cuts import dependence"></li>
+          <li data-ar="يحوّل النفايات إلى قيمة صناعية" data-en="Turns waste into industrial value"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--relations reveal" style="--d:.15s">
+        <h4 data-ar="علاقات العملاء" data-en="Customer relationships"></h4>
+        <ul>
+          <li data-ar="عقود توريد طويلة الأجل" data-en="Long-term supply contracts"></li>
+          <li data-ar="دعم فني متخصص" data-en="Specialised technical support"></li>
+          <li data-ar="شراكات استراتيجية" data-en="Strategic partnerships"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--segments reveal" style="--d:.2s">
+        <h4 data-ar="قطاعات العملاء" data-en="Customer segments"></h4>
+        <ul>
+          <li data-ar="مصانع المنظفات والكيماويات" data-en="Detergent & chemical plants"></li>
+          <li data-ar="شركات التجميل والعناية" data-en="Cosmetics & personal care"></li>
+          <li data-ar="شركات التغليف الحيوي" data-en="Bio-packaging companies"></li>
+          <li data-ar="موزعو المواد الكيميائية" data-en="Chemical distributors"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--resources reveal" style="--d:.25s">
+        <h4 data-ar="الموارد الرئيسية" data-en="Key resources"></h4>
+        <ul>
+          <li data-ar="رأس المال البشري" data-en="Human capital"></li>
+          <li data-ar="التقنيات الحيوية" data-en="Biotechnology"></li>
+          <li data-ar="المعدات الصناعية" data-en="Industrial equipment"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--channels reveal" style="--d:.3s">
+        <h4 data-ar="القنوات" data-en="Channels"></h4>
+        <ul>
+          <li data-ar="المبيعات المباشرة" data-en="Direct sales"></li>
+          <li data-ar="الموزعون الصناعيون" data-en="Industrial distributors"></li>
+          <li data-ar="المنصات الرقمية (B2B)" data-en="Digital B2B platforms"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--costs reveal" style="--d:.35s">
+        <h4 data-ar="هيكل التكاليف" data-en="Cost structure"></h4>
+        <ul>
+          <li data-ar="المواد الخام (النفايات)" data-en="Raw material (waste)"></li>
+          <li data-ar="التشغيل والصيانة" data-en="Operations & maintenance"></li>
+          <li data-ar="البحث والتطوير" data-en="Research & development"></li>
+          <li data-ar="التسويق والتوزيع" data-en="Marketing & distribution"></li>
+        </ul>
+      </article>
+
+      <article class="bmc__c bmc__c--revenue reveal" style="--d:.4s">
+        <h4 data-ar="مصادر الإيرادات" data-en="Revenue streams"></h4>
+        <ul>
+          <li data-ar="بيع عبوات 25 كجم" data-en="Sales of 25 kg packs"></li>
+          <li data-ar="عقود توريد شهرية" data-en="Monthly supply contracts"></li>
+          <li data-ar="باقات جملة للشركات" data-en="Bulk corporate packages"></li>
+          <li data-ar="بيع مشتقات قابلة للاستفادة" data-en="Sale of usable by-products"></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVESTMENT ============ -->
+<section class="sec sec--dark sec--invest" id="invest">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">10</span>
+      <h2 class="reveal" data-ar="طلب الاستثمار" data-en="Investment Ask"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="رأس المال المطلوب لتشغيل أول خط إنتاج محلي لحمض اللاكتيك في السلطنة."
+         data-en="The capital required to run the Sultanate's first local lactic acid production line."></p>
+    </div>
+
+    <div class="inv">
+      <div class="inv__figures">
+        <article class="fig reveal">
+          <em data-ar="الاستثمار الأساسي" data-en="Base investment"></em>
+          <b dir="ltr"><span class="num" data-count="81453">0</span> <i>OMR</i></b>
+        </article>
+        <article class="fig reveal" style="--d:.1s">
+          <em data-ar="صندوق الطوارئ" data-en="Contingency fund"></em>
+          <b dir="ltr"><span class="num" data-count="12000">0</span> <i>OMR</i></b>
+        </article>
+        <article class="fig fig--total reveal" style="--d:.2s">
+          <em data-ar="إجمالي التمويل المطلوب" data-en="Total funding required"></em>
+          <b dir="ltr"><span class="num" data-count="93453">0</span> <i>OMR</i></b>
+        </article>
+      </div>
+
+      <div class="inv__use">
+        <h3 class="reveal" data-ar="استخدام الأموال" data-en="Use of funds"></h3>
+        <ul class="use">
+          <li class="reveal" data-ar="معدات الجمع والفرز" data-en="Collection & sorting equipment"></li>
+          <li class="reveal" style="--d:.05s" data-ar="معدات الطحن والخلط" data-en="Grinding & mixing equipment"></li>
+          <li class="reveal" style="--d:.1s" data-ar="المفاعل الحيوي" data-en="Bioreactor"></li>
+          <li class="reveal" style="--d:.15s" data-ar="وحدة الترشيح والتنقية" data-en="Filtration & purification unit"></li>
+          <li class="reveal" style="--d:.2s" data-ar="معدات اختبار الجودة" data-en="Quality testing equipment"></li>
+          <li class="reveal" style="--d:.25s" data-ar="التعبئة والتخزين" data-en="Packing & storage"></li>
+          <li class="reveal" style="--d:.3s" data-ar="التثبيت والسلامة ورأس المال العامل" data-en="Installation, safety & working capital"></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINANCIALS ============ -->
+<section class="sec sec--fin" id="financials">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="kicker">11</span>
+      <h2 class="reveal" data-ar="الإمكانات المالية" data-en="Financial Potential"></h2>
+      <p class="lede reveal" style="--d:.1s"
+         data-ar="تُظهر التوقعات انتقال المشروع من الخسارة الأولية إلى نمو ربحي قوي خلال خمس سنوات، مع تحسّن EBITDA تدريجياً واستقرار صافي الإيراد."
+         data-en="Projections show the project moving from an initial loss to strong profitable growth over five years, with EBITDA improving steadily and net income stabilising."></p>
+    </div>
+
+    <div class="fin">
+      <div class="fin__chart reveal">
+        <div class="chart chart--fin">
+          <div class="chart__legend">
+            <span><i class="sw sw--bar"></i><b data-ar="EBITDA (ألف ر.ع)" data-en="EBITDA (000 OMR)"></b></span>
+            <span><i class="sw sw--bar2"></i><b data-ar="الإهلاك التقديري" data-en="Estimated depreciation"></b></span>
+            <span><i class="sw sw--line"></i><b data-ar="صافي الربح المتوقع" data-en="Projected net profit"></b></span>
+          </div>
+          <svg viewBox="0 0 720 360" class="chart__svg" id="finSvg" role="img"
+               aria-label="Five-year projection: EBITDA moves from negative in year one to strongly positive by year five">
+            <g id="finGrid" class="grid"></g>
+            <g id="finBars"></g>
+            <path id="finLine" fill="none" stroke="#8A6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d=""/>
+            <g id="finDots"></g>
+            <g id="finXAxis" class="axis"></g>
+            <g id="finYAxis" class="axis"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fin__side">
+        <article class="fig fig--light reveal">
+          <em data-ar="إجمالي التمويل المطلوب" data-en="Total funding required"></em><b dir="ltr">93,453 <i>OMR</i></b>
+        </article>
+        <article class="fig fig--light reveal" style="--d:.1s">
+          <em data-ar="صندوق الطوارئ" data-en="Contingency fund"></em><b dir="ltr">12,000 <i>OMR</i></b>
+        </article>
+        <article class="fig fig--light fig--hero reveal" style="--d:.2s">
+          <em data-ar="تقييم الشركة في السنة 5" data-en="Company valuation in year 5"></em>
+          <b dir="ltr"><span class="num" data-count="765000">0</span> <i>OMR</i></b>
+        </article>
+        <p class="fin__note reveal" style="--d:.3s"
+           data-ar="× 8.2 مضاعف على إجمالي التمويل المطلوب خلال خمس سنوات."
+           data-en="× 8.2 multiple on total funding required over five years."></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSE ============ -->
+<section class="sec sec--close" id="close">
+  <canvas class="close__particles" id="closeCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="close">
+      <svg class="mark mark--close" viewBox="360 280 480 500" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round">
+          <path d="M398 527 L512 597 L645 520"/>
+          <path d="M633 512 L633 368"/><path d="M657 512 L657 368"/>
+          <path d="M512 605 L512 707"/><path d="M645 520 L761 580"/>
+        </g>
+        <circle cx="645" cy="330" r="34" fill="none" stroke="currentColor" stroke-width="16"/>
+        <circle cx="512" cy="745" r="34" fill="none" stroke="var(--leaf)" stroke-width="16"/>
+        <circle cx="795" cy="597" r="34" fill="none" stroke="var(--leaf)" stroke-width="16"/>
+      </svg>
+      <h2 class="reveal">From Waste to the Worth</h2>
+      <p class="reveal" style="--d:.1s"
+         data-ar="نفايات اليوم هي المادة الخام لصناعة الغد. LAACTIVA تبني أول سلسلة قيمة محلية لحمض اللاكتيك في سلطنة عُمان."
+         data-en="Today's waste is tomorrow's raw material. LAACTIVA is building the Sultanate's first local lactic acid value chain."></p>
+      <div class="close__cta reveal" style="--d:.2s">
+        <a href="#hero" class="btn btn--solid btn--light" data-magnetic><span data-ar="العودة إلى الأعلى" data-en="Back to top"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>LAACTIVA © 2025</span>
+    <span data-ar="إنتاج حمض اللاكتيك المستدام — سلطنة عُمان" data-en="Sustainable lactic acid production — Sultanate of Oman"></span>
+    <span>L(+)-Lactic Acid · 99.7%</span>
+  </div>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/scenes.js"></script>
+</body>
+</html>
